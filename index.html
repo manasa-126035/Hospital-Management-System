@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CareHub Hospital</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#" aria-label="CareHub home">
+      <span class="brand-mark">+</span>
+      <span>CareHub</span>
+    </a>
+
+    <nav class="nav" aria-label="Main navigation">
+      <button class="nav-item active" data-view="dashboard"><span class="nav-icon">⌂</span><span>Overview</span></button>
+      <button class="nav-item" data-view="patient"><span class="nav-icon">♙</span><span>Patients</span></button>
+      <button class="nav-item" data-view="doctor"><span class="nav-icon">✚</span><span>Doctors</span></button>
+      <button class="nav-item" data-view="appointment"><span class="nav-icon">◷</span><span>Appointments</span></button>
+      <button class="nav-item" data-view="department"><span class="nav-icon">▦</span><span>Departments</span></button>
+      <button class="nav-item" data-view="staff"><span class="nav-icon">◉</span><span>Staff</span></button>
+      <button class="nav-item" data-view="billing"><span class="nav-icon">₨</span><span>Billing</span></button>
+      <button class="nav-item" data-view="medicine"><span class="nav-icon">▣</span><span>Medicine</span></button>
+      <button class="nav-item" data-view="medicalReport"><span class="nav-icon">≡</span><span>Medical Reports</span></button>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="user-avatar">AD</div>
+      <div><strong>Administrator</strong><small>System access</small></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow" id="todayLabel"></p>
+        <h1 id="pageTitle">Overview</h1>
+      </div>
+      <div class="topbar-actions">
+        <label class="global-search">
+          <span>⌕</span>
+          <input id="globalSearch" type="search" placeholder="Search records">
+        </label>
+        <button class="icon-button" aria-label="Notifications">♢<span class="notification-dot"></span></button>
+      </div>
+    </header>
+
+    <section id="dashboardView" class="view active">
+      <div class="welcome-band">
+        <div>
+          <p>Hospital overview</p>
+          <h2>Good health starts with<br>organized care.</h2>
+        </div>
+        <button class="primary-button" id="quickAddButton">+ New patient</button>
+      </div>
+
+      <div class="metrics-grid" id="metricsGrid"></div>
+
+      <div class="dashboard-grid">
+        <article class="panel appointment-panel">
+          <div class="panel-header">
+            <div><p class="eyebrow">Schedule</p><h3>Recent appointments</h3></div>
+            <button class="text-button" data-open-view="appointment">View all →</button>
+          </div>
+          <div id="appointmentPreview" class="appointment-list"></div>
+        </article>
+
+        <article class="panel status-panel">
+          <div class="panel-header"><div><p class="eyebrow">Operations</p><h3>System status</h3></div></div>
+          <div class="status-main">
+            <div class="status-ring"><span id="statusPercent">100%</span></div>
+            <div><strong>All systems operational</strong><p id="statusCopy">Connected to hospital database</p></div>
+          </div>
+          <div class="status-row"><span><i class="status-dot"></i>Database</span><strong>Connected</strong></div>
+          <div class="status-row"><span><i class="status-dot"></i>API services</span><strong>Available</strong></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="tableView" class="view">
+      <div class="table-toolbar">
+        <div class="filter-tabs" id="filterTabs"></div>
+        <button class="primary-button" id="addRecordButton">+ Add record</button>
+      </div>
+      <div class="panel table-panel">
+        <div class="table-scroll">
+          <table>
+            <thead id="tableHead"></thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+        <div id="emptyState" class="empty-state hidden">
+          <span>⌕</span><h3>No records found</h3><p>Try another search or add a new record.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <div><p class="eyebrow" id="modalEyebrow">New record</p><h2 id="modalTitle">Add record</h2></div>
+        <button class="icon-button" id="closeModal" aria-label="Close">×</button>
+      </header>
+      <form id="recordForm"><div class="form-grid" id="formGrid"></div><footer class="modal-footer"><button type="button" class="secondary-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button">Save record</button></footer></form>
+    </section>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
