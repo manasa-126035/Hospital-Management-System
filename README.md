@@ -1,17 +1,25 @@
-# Hospital Management System
+"Hospital Management System"
 
-A Spring Boot application with a MySQL database.
+A Hospital Management System developed using Java, Spring Boot, MySQL, HTML, CSS, and JavaScript to manage hospital operations efficiently.
 
-## Requirements
+Features
 
-- Java 17 or later
-- MySQL
+    Patient Management
+    Doctor Management
+    Department Management
+    Medicine Management
+    CRUD Operations
+    Database Integration
 
-Create a MySQL database named `hospital-db`, then set the `DB_PASSWORD` environment variable to the password for your local MySQL account.
+Technologies Used
 
-In PowerShell:
+    Java
+    Spring Boot
+    MySQL
+    HTML
+    CSS
+    JavaScript
 
-```powershell
-$env:DB_PASSWORD = "your-database-password"
-.\mvnw.cmd spring-boot:run
-```
+Author
+
+Manasa Addagatla
